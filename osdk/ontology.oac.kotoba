@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-houshi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.houshisporecustody.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-houshi")
+  (:iri-base "https://itonami.cloud/ns/houshi-spore-custody#")
+
+  (class :houshi-spore-custody/SporeBlob
+    (:extends [:kotoba/Resource])
+    (:implements [:houshi-spore-custody/DomainGovernedArtifact])
+    (:primary-key :houshi-spore-custody/entityId)
+    (:required [:houshi-spore-custody/entityId :houshi-spore-custody/blobCid :houshi-spore-custody/sporeKind :houshi-spore-custody/payloadSizeBytes :houshi-spore-custody/dormantSince :houshi-spore-custody/isDormant])
+    (:invariant "isDormant == true AND (now - dormantSince) <= maxDormancyDays")
+    (:meaning "Enforces that a SporeBlob cannot be germinated while still dormant and that dormancy duration does not exceed policy limits."))
+
+  (class :houshi-spore-custody/CustodyNode
+    (:extends [:kotoba/Resource])
+    (:implements [:houshi-spore-custody/DomainGovernedArtifact])
+    (:primary-key :houshi-spore-custody/entityId)
+    (:required [:houshi-spore-custody/entityId :houshi-spore-custody/nodeLabel :houshi-spore-custody/ipnsKey :houshi-spore-custody/quorumWeight :houshi-spore-custody/isOnline :houshi-spore-custody/lastHeartbeat])
+    (:invariant "votesFor > (totalEligibleNodes / 2)")
+    (:meaning "Ensures that quorum decisions require a majority of eligible custody nodes to vote."))
+
+  (class :houshi-spore-custody/GerminationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:houshi-spore-custody/DomainGovernedArtifact])
+    (:primary-key :houshi-spore-custody/entityId)
+    (:required [:houshi-spore-custody/entityId :houshi-spore-custody/sourceSporeId :houshi-spore-custody/germinationTimestamp :houshi-spore-custody/quorumApprovals :houshi-spore-custody/revivedAgentId :houshi-spore-custody/isComplete])
+    (:invariant "count(holdingNodes) >= replicationFactor")
+    (:meaning "Guarantees that every SporeBlob is held by at least replicationFactor number of CustodyNodes."))
+
+  (class :houshi-spore-custody/SporulationEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:houshi-spore-custody/DomainGovernedArtifact])
+    (:primary-key :houshi-spore-custody/entityId)
+    (:required [:houshi-spore-custody/entityId :houshi-spore-custody/originAgentId :houshi-spore-custody/resultingSporeId :houshi-spore-custody/eventTimestamp :houshi-spore-custody/triggerSource :houshi-spore-custody/isVerified])
+    (:invariant "isComplete == true AND quorumApprovals >= minQuorumSize")
+    (:meaning "Requires that every germination is fully recorded with quorum approvals before the spore is revived."))
+
+  (class :houshi-spore-custody/QuorumBallot
+    (:extends [:kotoba/Resource])
+    (:implements [:houshi-spore-custody/DomainGovernedArtifact])
+    (:primary-key :houshi-spore-custody/entityId)
+    (:required [:houshi-spore-custody/entityId :houshi-spore-custody/ballotSubjectId :houshi-spore-custody/ballotType :houshi-spore-custody/votesFor :houshi-spore-custody/votesAgainst :houshi-spore-custody/ballotDeadline :houshi-spore-custody/isPassed])
+    (:invariant "originAgentId != null AND resultingSporeId != null")
+    (:meaning "Ensures every SporulationEvent links back to a valid origin agent and produces exactly one SporeBlob."))
+
+  (class :houshi-spore-custody/SporeCustodyPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:houshi-spore-custody/DomainGovernedArtifact])
+    (:primary-key :houshi-spore-custody/entityId)
+    (:required [:houshi-spore-custody/entityId :houshi-spore-custody/policyName :houshi-spore-custody/minQuorumSize :houshi-spore-custody/replicationFactor :houshi-spore-custody/maxDormancyDays :houshi-spore-custody/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A policy document governing how spore blobs are stored, replicated, and germinated across the custody network."))
+
+  (relation :houshi-spore-custody/custodyNodeHoldsSpore
+    (:from :houshi-spore-custody/CustodyNode)
+    (:to :houshi-spore-custody/SporeBlob)
+    (:foreign-key :houshi-spore-custody/entityId))
+
+  (relation :houshi-spore-custody/germinationSourceSpore
+    (:from :houshi-spore-custody/GerminationRecord)
+    (:to :houshi-spore-custody/SporeBlob)
+    (:foreign-key :houshi-spore-custody/entityId))
+
+  (relation :houshi-spore-custody/sporulationResultSpore
+    (:from :houshi-spore-custody/SporulationEvent)
+    (:to :houshi-spore-custody/SporeBlob)
+    (:foreign-key :houshi-spore-custody/entityId))
+
+  (relation :houshi-spore-custody/ballotSubjectObject
+    (:from :houshi-spore-custody/QuorumBallot)
+    (:to :houshi-spore-custody/SporeBlob)
+    (:foreign-key :houshi-spore-custody/entityId))
+
+  (relation :houshi-spore-custody/policyGovernsNode
+    (:from :houshi-spore-custody/SporeCustodyPolicy)
+    (:to :houshi-spore-custody/CustodyNode)
+    (:foreign-key :houshi-spore-custody/entityId))
+
+  (action :houshi-spore-custody/sporulate-agent
+    (:target :houshi-spore-custody/SporulationEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a SporulationEvent and transitions an active agent into a dormant SporeBlob."))
+
+  (action :houshi-spore-custody/germinate-spore
+    (:target :houshi-spore-custody/GerminationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates germination of a dormant SporeBlob, creating a GerminationRecord and requiring quorum approval."))
+
+  (action :houshi-spore-custody/cast-quorum-vote
+    (:target :houshi-spore-custody/QuorumBallot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a custody node's vote on an open QuorumBallot."))
+
+  (action :houshi-spore-custody/activate-custody-policy
+    (:target :houshi-spore-custody/SporeCustodyPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets a SporeCustodyPolicy to active, enforcing its quorum and replication rules."))
+
+  (action :houshi-spore-custody/register-custody-node
+    (:target :houshi-spore-custody/CustodyNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new CustodyNode to the custody network with assigned quorum weight."))
+
+)
