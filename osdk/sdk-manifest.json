@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-houshi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHoushi",
+  "ontologySha256": "10e3f85adacc64590ab81f0cc74e9c42df492bf86424cbaf3a3f24f4dd96488e",
+  "ontologyMetadataSha256": "0fa23c19e6e13b544f845ddd1e39ca8340a51dafc24a32fbbcf5223483b29acf",
+  "sdkTreeSha256": "c469d8cc564220c0b0db4789b07a023a17c85abc70a92cb6c3df0ab291861145",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b3000b05ca8f5d89a28759f8981006ad2aa3011b6a8fd430ee40fd9ee655d595"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "cbfcc3af9a6aa82434cfb474da763e86686f7805dd14ed3199a2f47ad40b63e5"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2885b5e40fe70acf80cb643f9d792042246e49c35097fd2c5f62228ec1a455e4"
+    },
+    {
+      "path": "sdk/ontology/actions/activateCustodyPolicy.ts",
+      "sha256": "4142974fecb6a405d379c78d99ac9edb092e6f8ce9f8cb5e2efe5c339c501007"
+    },
+    {
+      "path": "sdk/ontology/actions/castQuorumVote.ts",
+      "sha256": "3f9cc9cd94ee38d2c37a2937a0ff494d91ea642099957c54cc1c8b7647cb1a3f"
+    },
+    {
+      "path": "sdk/ontology/actions/germinateSpore.ts",
+      "sha256": "4121f39a23dd0a39ef78c40c15849be323e00f4129adf04300619ee20f6dedb9"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCustodyNode.ts",
+      "sha256": "a53a1a6329dd6eff22f5e836a79e68639eea87d62120bc9f201f3a9311dea7d0"
+    },
+    {
+      "path": "sdk/ontology/actions/sporulateAgent.ts",
+      "sha256": "c120a7a2621a036be2577b1ac99b158c9f860c0e9be5815bdee933ac05e6d734"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "67f170a490ddebc489005f389da98fd139fd7e60d4b96ae3ed1dc28ad97ee2be"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f2d65ab092d8a6267ec14a1d3859e99ffefce6ee03205e926ac06060ef9bad42"
+    },
+    {
+      "path": "sdk/ontology/objects/CustodyNode.ts",
+      "sha256": "b0e706b9715cdeade4f5e719e2c96a387d8e764ef03865f1c2fb8899ffae2c98"
+    },
+    {
+      "path": "sdk/ontology/objects/GerminationRecord.ts",
+      "sha256": "0e0bdd64c31630e0e40d8399a6fb470345413133e0a750603ec1372636dc21ed"
+    },
+    {
+      "path": "sdk/ontology/objects/QuorumBallot.ts",
+      "sha256": "9e0f26f73a0576f565005d7bfc49a35e0defb680687f2f9642fea01d5745add0"
+    },
+    {
+      "path": "sdk/ontology/objects/SporeBlob.ts",
+      "sha256": "47eaee42f6819e3297758b28113c82f979f7083f62a1c3ac70fd714f2610c66c"
+    },
+    {
+      "path": "sdk/ontology/objects/SporeCustodyPolicy.ts",
+      "sha256": "30bfd5b421621a5448d45c3fc483fa26e13375bb25b8f28dd90187a3cf699901"
+    },
+    {
+      "path": "sdk/ontology/objects/SporulationEvent.ts",
+      "sha256": "9e91dc73080d9fd25cf13f6b5e57f46a7fd2efc54aeb0e7b704bbb6bc24c17fe"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
