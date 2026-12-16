@@ -11,23 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace castQuorumVote {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    ballotDeadline: {
-      displayName: 'BallotDeadline';
+    ballotDigest: {
+      displayName: 'BallotDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    castAt: {
+      displayName: 'CastAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    ballotSubjectId: {
-      displayName: 'BallotSubjectId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    ballotType: {
-      displayName: 'BallotType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,11 +59,29 @@ export namespace castQuorumVote {
       nullable: false;
       type: 'string';
     };
-    isPassed: {
-      displayName: 'IsPassed';
+    isResolved: {
+      displayName: 'IsResolved';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    quorumThreshold: {
+      displayName: 'QuorumThreshold';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,7 +98,7 @@ export namespace castQuorumVote {
     votesAgainst: {
       displayName: 'VotesAgainst';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
     votesFor: {
@@ -92,14 +110,14 @@ export namespace castQuorumVote {
   };
 
   /**
-   * Records a custody node's vote on an open QuorumBallot.
+   * Casts a vote on an open quorum ballot, incrementing votesFor or votesAgainst.
    */
   export interface Params {
-    readonly ballotDeadline?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ballotDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly ballotSubjectId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ballotType: ActionParam.PrimitiveType<'string'>;
+    readonly castAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,13 +129,19 @@ export namespace castQuorumVote {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly quorumThreshold?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly votesAgainst?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly votesAgainst: ActionParam.PrimitiveType<'integer'>;
 
     readonly votesFor: ActionParam.PrimitiveType<'integer'>;
   }
@@ -125,7 +149,7 @@ export namespace castQuorumVote {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a custody node's vote on an open QuorumBallot.
+     * Casts a vote on an open quorum ballot, incrementing votesFor or votesAgainst.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: castQuorumVote.Params,
@@ -140,30 +164,33 @@ export namespace castQuorumVote {
 }
 
 /**
- * Records a custody node's vote on an open QuorumBallot.
+ * Casts a vote on an open quorum ballot, incrementing votesFor or votesAgainst.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [ballotDeadline]
- * @param {ActionParam.PrimitiveType<"string">} ballotSubjectId
- * @param {ActionParam.PrimitiveType<"string">} ballotType
+ * @param {ActionParam.PrimitiveType<"string">} ballotDigest
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [castAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPassed]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [quorumThreshold]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [votesAgainst]
+ * @param {ActionParam.PrimitiveType<"integer">} votesAgainst
  * @param {ActionParam.PrimitiveType<"integer">} votesFor
  */
 export interface castQuorumVote extends ActionDefinition<castQuorumVote.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'castQuorumVote';
-    description: "Records a custody node's vote on an open QuorumBallot.";
+    description: 'Casts a vote on an open quorum ballot, incrementing votesFor or votesAgainst.';
     displayName: 'Cast Quorum Vote';
     modifiedEntities: {
       QuorumBallot: {

@@ -17,24 +17,32 @@ import type {
 
 export namespace SporulationEvent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'emittedAt'
     | 'entityId'
-    | 'eventTimestamp'
+    | 'eventDigest'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVerified'
-    | 'originAgentId'
-    | 'resultingSporeId'
-    | 'triggerSource'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceAgentId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sporulationEvents: SporeBlob.ObjectSet;
+    readonly emittedSporeBlobs: SporeBlob.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,21 @@ export namespace SporulationEvent {
     /**
      *   property status: active
      *
+     *   display name: 'EmittedAt'
+     */
+    readonly emittedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EventTimestamp'
+     *   display name: 'EventDigest'
      */
-    readonly eventTimestamp: $PropType['timestamp'] | undefined;
+    readonly eventDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +94,21 @@ export namespace SporulationEvent {
     /**
      *   property status: active
      *
-     *   display name: 'OriginAgentId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originAgentId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResultingSporeId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resultingSporeId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriggerSource'
+     *   display name: 'SourceAgentId'
      */
-    readonly triggerSource: $PropType['string'] | undefined;
+    readonly sourceAgentId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface SporulationEvent extends $ObjectTypeDefinition {
     strictProps: SporulationEvent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SporulationEvent';
-    description: 'An event log entry recording when a spore blob was created (sporulated) from an active agent.';
+    description: 'An event capturing the creation or emission of a new spore blob.';
     displayName: 'Sporulation Event';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface SporulationEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sporulationEvents: $ObjectMetadata.Link<SporeBlob, true>;
+      emittedSporeBlobs: $ObjectMetadata.Link<SporeBlob, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,21 @@ export interface SporulationEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EmittedAt'
+       */
+      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EventTimestamp'
+       *   display name: 'EventDigest'
        */
-      eventTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      eventDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +229,21 @@ export interface SporulationEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginAgentId'
+       *   display name: 'OntologyVerificationState'
        */
-      originAgentId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResultingSporeId'
+       *   display name: 'RepositoryAnchorId'
        */
-      resultingSporeId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriggerSource'
+       *   display name: 'SourceAgentId'
        */
-      triggerSource: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceAgentId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

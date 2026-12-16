@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-custody-policy": {
       "apiName": "activate-custody-policy",
-      "description": "Sets a SporeCustodyPolicy to active, enforcing its quorum and replication rules.",
+      "description": "Activates a custody policy, setting isActive to true and recording the activation timestamp.",
       "displayName": "Activate Custody Policy",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -109,15 +127,6 @@
           "required": false,
           "typeClasses": []
         },
-        "maxDormancyDays": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "MaxDormancyDays",
-          "required": false,
-          "typeClasses": []
-        },
         "minQuorumSize": {
           "dataType": {
             "type": "integer"
@@ -127,22 +136,31 @@
           "required": true,
           "typeClasses": []
         },
-        "policyName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PolicyName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "policyDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyDigest",
           "required": true,
           "typeClasses": []
         },
-        "replicationFactor": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReplicationFactor",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +187,7 @@
     },
     "cast-quorum-vote": {
       "apiName": "cast-quorum-vote",
-      "description": "Records a custody node's vote on an open QuorumBallot.",
+      "description": "Casts a vote on an open quorum ballot, incrementing votesFor or votesAgainst.",
       "displayName": "Cast Quorum Vote",
       "operations": [
         {
@@ -178,31 +196,31 @@
         }
       ],
       "parameters": {
-        "ballotDeadline": {
+        "ballotDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BallotDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "castAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "BallotDeadline",
+          "displayName": "CastAt",
           "required": false,
-          "typeClasses": []
-        },
-        "ballotSubjectId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BallotSubjectId",
-          "required": true,
-          "typeClasses": []
-        },
-        "ballotType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BallotType",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -294,12 +312,39 @@
             }
           }
         },
-        "isPassed": {
+        "isResolved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPassed",
+          "displayName": "IsResolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "quorumThreshold": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "QuorumThreshold",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -327,7 +372,7 @@
           },
           "description": "",
           "displayName": "VotesAgainst",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "votesFor": {
@@ -345,7 +390,7 @@
     },
     "germinate-spore": {
       "apiName": "germinate-spore",
-      "description": "Initiates germination of a dormant SporeBlob, creating a GerminationRecord and requiring quorum approval.",
+      "description": "Initiates the germination of a dormant spore blob, creating a new germination record.",
       "displayName": "Germinate Spore",
       "operations": [
         {
@@ -354,6 +399,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -408,12 +471,12 @@
             }
           }
         },
-        "germinationTimestamp": {
+        "germinationScore": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "GerminationTimestamp",
+          "displayName": "GerminationScore",
           "required": true,
           "typeClasses": []
         },
@@ -452,39 +515,48 @@
             }
           }
         },
-        "isComplete": {
+        "isViable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsComplete",
+          "displayName": "IsViable",
           "required": false,
           "typeClasses": []
         },
-        "quorumApprovals": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "QuorumApprovals",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sporeBlobId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SporeBlobId",
           "required": true,
           "typeClasses": []
         },
-        "revivedAgentId": {
+        "startedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "RevivedAgentId",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceSporeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceSporeId",
+          "displayName": "StartedAt",
           "required": true,
           "typeClasses": []
         },
@@ -512,7 +584,7 @@
     },
     "register-custody-node": {
       "apiName": "register-custody-node",
-      "description": "Adds a new CustodyNode to the custody network with assigned quorum weight.",
+      "description": "Registers a new custody node into the spore custody network with capacity and online status.",
       "displayName": "Register Custody Node",
       "operations": [
         {
@@ -521,12 +593,39 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capacityBytes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CapacityBytes",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "currentLoadBytes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CurrentLoadBytes",
           "required": true,
           "typeClasses": []
         },
@@ -610,30 +709,12 @@
             }
           }
         },
-        "ipnsKey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IpnsKey",
-          "required": true,
-          "typeClasses": []
-        },
         "isOnline": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "IsOnline",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastHeartbeat": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastHeartbeat",
           "required": false,
           "typeClasses": []
         },
@@ -646,13 +727,31 @@
           "required": true,
           "typeClasses": []
         },
-        "quorumWeight": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "QuorumWeight",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -679,7 +778,7 @@
     },
     "sporulate-agent": {
       "apiName": "sporulate-agent",
-      "description": "Creates a SporulationEvent and transitions an active agent into a dormant SporeBlob.",
+      "description": "Records a sporulation event when an agent emits a new spore blob.",
       "displayName": "Sporulate Agent",
       "operations": [
         {
@@ -688,6 +787,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -706,6 +814,15 @@
           "required": true,
           "typeClasses": []
         },
+        "emittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EmittedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "entityId": {
           "dataType": {
             "type": "string"
@@ -715,12 +832,12 @@
           "required": true,
           "typeClasses": []
         },
-        "eventTimestamp": {
+        "eventDigest": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EventTimestamp",
+          "displayName": "EventDigest",
           "required": true,
           "typeClasses": []
         },
@@ -795,31 +912,31 @@
           "required": false,
           "typeClasses": []
         },
-        "originAgentId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OriginAgentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "resultingSporeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ResultingSporeId",
-          "required": true,
-          "typeClasses": []
-        },
-        "triggerSource": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TriggerSource",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceAgentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceAgentId",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -847,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-houshi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CustodyNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,19 +1075,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "heldSpores",
+          "apiName": "heldSporeBlobs",
           "cardinality": "MANY",
-          "displayName": "heldSpores",
-          "linkTypeRid": "ri.CustodyNode.custody-node-holds-spore.SporeBlob",
+          "displayName": "heldSporeBlobs",
+          "linkTypeRid": "ri.CustodyNode.custody-node-holds-spore-blob.SporeBlob",
           "objectTypeApiName": "SporeBlob",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingPolicy",
+          "apiName": "governedCustodyNode",
           "cardinality": "ONE",
-          "displayName": "governingPolicy",
+          "displayName": "governedCustodyNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SporeCustodyPolicy.policy-governs-node.CustodyNode",
+          "linkTypeRid": "ri.SporeCustodyPolicy.spore-custody-policy-applies-to-custody-node.CustodyNode",
           "objectTypeApiName": "SporeCustodyPolicy",
           "status": "ACTIVE"
         }
@@ -987,7 +1096,7 @@
         "aliases": [],
         "apiName": "CustodyNode",
         "datasources": [],
-        "description": "A network node that participates in quorum-based custody of spore blobs.",
+        "description": "A distributed node that holds custody of one or more spore blobs.",
         "displayName": "Custody Node",
         "icon": {
           "color": "#2D72D2",
@@ -997,12 +1106,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CustodyNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacityBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CapacityBytes",
+            "rid": "ri.CustodyNode.capacityBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.CustodyNode.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currentLoadBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CurrentLoadBytes",
+            "rid": "ri.CustodyNode.currentLoadBytes",
             "status": {
               "type": "active"
             },
@@ -1057,36 +1202,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ipnsKey": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IpnsKey",
-            "rid": "ri.CustodyNode.ipnsKey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isOnline": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "IsOnline",
             "rid": "ri.CustodyNode.isOnline",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastHeartbeat": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastHeartbeat",
-            "rid": "ri.CustodyNode.lastHeartbeat",
             "status": {
               "type": "active"
             },
@@ -1105,12 +1226,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "quorumWeight": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "QuorumWeight",
-            "rid": "ri.CustodyNode.quorumWeight",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CustodyNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.CustodyNode.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CustodyNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1151,7 +1296,7 @@
     "GerminationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1160,10 +1305,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "germinationRecords",
+          "apiName": "governingQuorumBallot",
+          "cardinality": "ONE",
+          "displayName": "governingQuorumBallot",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.QuorumBallot.quorum-ballot-governs-germination.GerminationRecord",
+          "objectTypeApiName": "QuorumBallot",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "germinatedSporeBlobs",
           "cardinality": "MANY",
-          "displayName": "germinationRecords",
-          "linkTypeRid": "ri.GerminationRecord.germination-source-spore.SporeBlob",
+          "displayName": "germinatedSporeBlobs",
+          "linkTypeRid": "ri.GerminationRecord.germination-record-references-spore-blob.SporeBlob",
           "objectTypeApiName": "SporeBlob",
           "status": "ACTIVE"
         }
@@ -1172,7 +1326,7 @@
         "aliases": [],
         "apiName": "GerminationRecord",
         "datasources": [],
-        "description": "An audit record capturing the revival (germination) of a spore blob back into an active agent.",
+        "description": "A record tracking the germination (revival) lifecycle of a spore blob.",
         "displayName": "Germination Record",
         "icon": {
           "color": "#2D72D2",
@@ -1182,6 +1336,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GerminationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.GerminationRecord.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1230,12 +1408,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "germinationTimestamp": {
+          "germinationScore": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "GerminationTimestamp",
-            "rid": "ri.GerminationRecord.germinationTimestamp",
+            "displayName": "GerminationScore",
+            "rid": "ri.GerminationRecord.germinationScore",
             "status": {
               "type": "active"
             },
@@ -1254,48 +1432,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isComplete": {
+          "isViable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsComplete",
-            "rid": "ri.GerminationRecord.isComplete",
+            "displayName": "IsViable",
+            "rid": "ri.GerminationRecord.isViable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "quorumApprovals": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "QuorumApprovals",
-            "rid": "ri.GerminationRecord.quorumApprovals",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "revivedAgentId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RevivedAgentId",
-            "rid": "ri.GerminationRecord.revivedAgentId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GerminationRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceSporeId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceSporeId",
-            "rid": "ri.GerminationRecord.sourceSporeId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GerminationRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sporeBlobId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SporeBlobId",
+            "rid": "ri.GerminationRecord.sporeBlobId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.GerminationRecord.startedAt",
             "status": {
               "type": "active"
             },
@@ -1336,7 +1526,7 @@
     "QuorumBallot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1345,11 +1535,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "ballots",
+          "apiName": "governedGerminationRecords",
           "cardinality": "MANY",
-          "displayName": "ballots",
-          "linkTypeRid": "ri.QuorumBallot.ballot-subject-object.SporeBlob",
-          "objectTypeApiName": "SporeBlob",
+          "displayName": "governedGerminationRecords",
+          "linkTypeRid": "ri.QuorumBallot.quorum-ballot-governs-germination.GerminationRecord",
+          "objectTypeApiName": "GerminationRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1357,7 +1547,7 @@
         "aliases": [],
         "apiName": "QuorumBallot",
         "datasources": [],
-        "description": "A voting record used by custody nodes to reach consensus on custody or germination decisions.",
+        "description": "A governance ballot used to reach quorum decisions on custody or germination actions.",
         "displayName": "Quorum Ballot",
         "icon": {
           "color": "#2D72D2",
@@ -1367,36 +1557,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "ballotDeadline": {
+          "ballotDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BallotDigest",
+            "rid": "ri.QuorumBallot.ballotDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.QuorumBallot.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "castAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "BallotDeadline",
-            "rid": "ri.QuorumBallot.ballotDeadline",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ballotSubjectId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "BallotSubjectId",
-            "rid": "ri.QuorumBallot.ballotSubjectId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ballotType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "BallotType",
-            "rid": "ri.QuorumBallot.ballotType",
+            "displayName": "CastAt",
+            "rid": "ri.QuorumBallot.castAt",
             "status": {
               "type": "active"
             },
@@ -1463,12 +1653,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPassed": {
+          "isResolved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPassed",
-            "rid": "ri.QuorumBallot.isPassed",
+            "displayName": "IsResolved",
+            "rid": "ri.QuorumBallot.isResolved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.QuorumBallot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quorumThreshold": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "QuorumThreshold",
+            "rid": "ri.QuorumBallot.quorumThreshold",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.QuorumBallot.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1533,7 +1759,7 @@
     "SporeBlob": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1542,39 +1768,48 @@
       },
       "linkTypes": [
         {
-          "apiName": "holdingNodes",
+          "apiName": "holdingCustodyNode",
           "cardinality": "ONE",
-          "displayName": "holdingNodes",
+          "displayName": "holdingCustodyNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CustodyNode.custody-node-holds-spore.SporeBlob",
+          "linkTypeRid": "ri.CustodyNode.custody-node-holds-spore-blob.SporeBlob",
           "objectTypeApiName": "CustodyNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceSpore",
+          "apiName": "emittingSporulationEvent",
           "cardinality": "ONE",
-          "displayName": "sourceSpore",
+          "displayName": "emittingSporulationEvent",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GerminationRecord.germination-source-spore.SporeBlob",
-          "objectTypeApiName": "GerminationRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "resultSpore",
-          "cardinality": "ONE",
-          "displayName": "resultSpore",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SporulationEvent.sporulation-result-spore.SporeBlob",
+          "linkTypeRid": "ri.SporulationEvent.sporulation-event-emitted-spore-blob.SporeBlob",
           "objectTypeApiName": "SporulationEvent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "ballotSubject",
+          "apiName": "germinationRecord",
           "cardinality": "ONE",
-          "displayName": "ballotSubject",
+          "displayName": "germinationRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.QuorumBallot.ballot-subject-object.SporeBlob",
-          "objectTypeApiName": "QuorumBallot",
+          "linkTypeRid": "ri.GerminationRecord.germination-record-references-spore-blob.SporeBlob",
+          "objectTypeApiName": "GerminationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.houshi-spore-custody-to-repository-anchor.SporeBlob",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.houshi-spore-custody-to-canonical-parent.SporeBlob",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1582,7 +1817,7 @@
         "aliases": [],
         "apiName": "SporeBlob",
         "datasources": [],
-        "description": "A dormant spore artifact stored in the custody layer, representing a serialized agent state ready for germination.",
+        "description": "A dormant spore blob representing a serialized agent state awaiting germination.",
         "displayName": "Spore Blob",
         "icon": {
           "color": "#2D72D2",
@@ -1592,12 +1827,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "blobCid": {
+          "blobDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlobCid",
-            "rid": "ri.SporeBlob.blobCid",
+            "displayName": "BlobDigest",
+            "rid": "ri.SporeBlob.blobDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SporeBlob.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1616,12 +1863,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dormantSince": {
+          "dormancyDepth": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "DormantSince",
-            "rid": "ri.SporeBlob.dormantSince",
+            "displayName": "DormancyDepth",
+            "rid": "ri.SporeBlob.dormancyDepth",
             "status": {
               "type": "active"
             },
@@ -1688,6 +1935,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SporeBlob.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "payloadSizeBytes": {
             "dataType": {
               "type": "integer"
@@ -1700,12 +1959,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sporeKind": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SporeKind",
-            "rid": "ri.SporeBlob.sporeKind",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SporeBlob.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1746,7 +2005,7 @@
     "SporeCustodyPolicy": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1755,10 +2014,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedNodes",
+          "apiName": "applicableCustodyNodes",
           "cardinality": "MANY",
-          "displayName": "governedNodes",
-          "linkTypeRid": "ri.SporeCustodyPolicy.policy-governs-node.CustodyNode",
+          "displayName": "applicableCustodyNodes",
+          "linkTypeRid": "ri.SporeCustodyPolicy.spore-custody-policy-applies-to-custody-node.CustodyNode",
           "objectTypeApiName": "CustodyNode",
           "status": "ACTIVE"
         }
@@ -1767,7 +2026,7 @@
         "aliases": [],
         "apiName": "SporeCustodyPolicy",
         "datasources": [],
-        "description": "A policy document governing how spore blobs are stored, replicated, and germinated across the custody network.",
+        "description": "A governance policy defining custody rules and egress permissions for spore blobs.",
         "displayName": "Spore Custody Policy",
         "icon": {
           "color": "#2D72D2",
@@ -1777,6 +2036,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.SporeCustodyPolicy.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SporeCustodyPolicy.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1849,18 +2132,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxDormancyDays": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "MaxDormancyDays",
-            "rid": "ri.SporeCustodyPolicy.maxDormancyDays",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "minQuorumSize": {
             "dataType": {
               "type": "integer"
@@ -1873,24 +2144,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "policyName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PolicyName",
-            "rid": "ri.SporeCustodyPolicy.policyName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SporeCustodyPolicy.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "replicationFactor": {
+          "policyDigest": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ReplicationFactor",
-            "rid": "ri.SporeCustodyPolicy.replicationFactor",
+            "displayName": "PolicyDigest",
+            "rid": "ri.SporeCustodyPolicy.policyDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SporeCustodyPolicy.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1931,7 +2214,7 @@
     "SporulationEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1940,10 +2223,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "sporulationEvents",
+          "apiName": "emittedSporeBlobs",
           "cardinality": "MANY",
-          "displayName": "sporulationEvents",
-          "linkTypeRid": "ri.SporulationEvent.sporulation-result-spore.SporeBlob",
+          "displayName": "emittedSporeBlobs",
+          "linkTypeRid": "ri.SporulationEvent.sporulation-event-emitted-spore-blob.SporeBlob",
           "objectTypeApiName": "SporeBlob",
           "status": "ACTIVE"
         }
@@ -1952,7 +2235,7 @@
         "aliases": [],
         "apiName": "SporulationEvent",
         "datasources": [],
-        "description": "An event log entry recording when a spore blob was created (sporulated) from an active agent.",
+        "description": "An event capturing the creation or emission of a new spore blob.",
         "displayName": "Sporulation Event",
         "icon": {
           "color": "#2D72D2",
@@ -1962,6 +2245,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SporulationEvent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1986,6 +2281,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "emittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EmittedAt",
+            "rid": "ri.SporulationEvent.emittedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "entityId": {
             "dataType": {
               "type": "string"
@@ -1998,12 +2305,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventTimestamp": {
+          "eventDigest": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "EventTimestamp",
-            "rid": "ri.SporulationEvent.eventTimestamp",
+            "displayName": "EventDigest",
+            "rid": "ri.SporulationEvent.eventDigest",
             "status": {
               "type": "active"
             },
@@ -2046,36 +2353,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "originAgentId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OriginAgentId",
-            "rid": "ri.SporulationEvent.originAgentId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SporulationEvent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resultingSporeId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResultingSporeId",
-            "rid": "ri.SporulationEvent.resultingSporeId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SporulationEvent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "triggerSource": {
+          "sourceAgentId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TriggerSource",
-            "rid": "ri.SporulationEvent.triggerSource",
+            "displayName": "SourceAgentId",
+            "rid": "ri.SporulationEvent.sourceAgentId",
             "status": {
               "type": "active"
             },
@@ -2112,54 +2419,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "houshiSporeCustodyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "houshiSporeCustodyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.houshi-spore-custody-to-repository-anchor.SporeBlob",
+          "objectTypeApiName": "SporeBlob",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "houshiSporeCustodyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "houshiSporeCustodyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.houshi-spore-custody-to-canonical-parent.SporeBlob",
+          "objectTypeApiName": "SporeBlob",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHoushi",
-    "description": "Ontology for the Houshi (胞子) sporulation custody layer — stores dormant spore blobs, manages quorum-based custody across nodes, and governs germination of sporulated agents.",
+    "description": "Ontology for dormant spore blob custody, quorum-based governance, and germination lifecycle management in the itonami distributed agent network.",
     "displayName": "Houshi Spore Custody Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-houshi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
