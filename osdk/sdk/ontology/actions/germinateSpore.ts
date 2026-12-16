@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace germinateSpore {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,11 +47,11 @@ export namespace germinateSpore {
       nullable: false;
       type: 'string';
     };
-    germinationTimestamp: {
-      displayName: 'GerminationTimestamp';
+    germinationScore: {
+      displayName: 'GerminationScore';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'double';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -47,29 +59,35 @@ export namespace germinateSpore {
       nullable: false;
       type: 'string';
     };
-    isComplete: {
-      displayName: 'IsComplete';
+    isViable: {
+      displayName: 'IsViable';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    quorumApprovals: {
-      displayName: 'QuorumApprovals';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    revivedAgentId: {
-      displayName: 'RevivedAgentId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sourceSporeId: {
-      displayName: 'SourceSporeId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sporeBlobId: {
+      displayName: 'SporeBlobId';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,13 @@ export namespace germinateSpore {
   };
 
   /**
-   * Initiates germination of a dormant SporeBlob, creating a GerminationRecord and requiring quorum approval.
+   * Initiates the germination of a dormant spore blob, creating a new germination record.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,17 +119,19 @@ export namespace germinateSpore {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly germinationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly germinationScore: ActionParam.PrimitiveType<'double'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isViable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly quorumApprovals: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly revivedAgentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceSporeId: ActionParam.PrimitiveType<'string'>;
+    readonly sporeBlobId: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace germinateSpore {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates germination of a dormant SporeBlob, creating a GerminationRecord and requiring quorum approval.
+     * Initiates the germination of a dormant spore blob, creating a new germination record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: germinateSpore.Params,
@@ -132,29 +156,32 @@ export namespace germinateSpore {
 }
 
 /**
- * Initiates germination of a dormant SporeBlob, creating a GerminationRecord and requiring quorum approval.
+ * Initiates the germination of a dormant spore blob, creating a new germination record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} germinationTimestamp
+ * @param {ActionParam.PrimitiveType<"double">} germinationScore
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isComplete]
- * @param {ActionParam.PrimitiveType<"integer">} quorumApprovals
- * @param {ActionParam.PrimitiveType<"string">} [revivedAgentId]
- * @param {ActionParam.PrimitiveType<"string">} sourceSporeId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isViable]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sporeBlobId
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface germinateSpore extends ActionDefinition<germinateSpore.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'germinateSpore';
-    description: 'Initiates germination of a dormant SporeBlob, creating a GerminationRecord and requiring quorum approval.';
+    description: 'Initiates the germination of a dormant spore blob, creating a new germination record.';
     displayName: 'Germinate Spore';
     modifiedEntities: {
       GerminationRecord: {

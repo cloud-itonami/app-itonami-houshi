@@ -18,31 +18,52 @@ import type {
 
 export namespace CustodyNode {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'capacityBytes'
     | 'createdAt'
+    | 'currentLoadBytes'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ipnsKey'
     | 'isOnline'
-    | 'lastHeartbeat'
     | 'nodeLabel'
-    | 'quorumWeight'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingPolicy: $SingleLinkAccessor<SporeCustodyPolicy>;
-    readonly heldSpores: SporeBlob.ObjectSet;
+    readonly governedCustodyNode: $SingleLinkAccessor<SporeCustodyPolicy>;
+    readonly heldSporeBlobs: SporeBlob.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapacityBytes'
+     */
+    readonly capacityBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CurrentLoadBytes'
+     */
+    readonly currentLoadBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -70,21 +91,9 @@ export namespace CustodyNode {
     /**
      *   property status: active
      *
-     *   display name: 'IpnsKey'
-     */
-    readonly ipnsKey: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsOnline'
      */
     readonly isOnline: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastHeartbeat'
-     */
-    readonly lastHeartbeat: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +103,21 @@ export namespace CustodyNode {
     /**
      *   property status: active
      *
-     *   display name: 'QuorumWeight'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly quorumWeight: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface CustodyNode extends $ObjectTypeDefinition {
     strictProps: CustodyNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CustodyNode';
-    description: 'A network node that participates in quorum-based custody of spore blobs.';
+    description: 'A distributed node that holds custody of one or more spore blobs.';
     displayName: 'Custody Node';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface CustodyNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingPolicy: $ObjectMetadata.Link<SporeCustodyPolicy, false>;
-      heldSpores: $ObjectMetadata.Link<SporeBlob, true>;
+      governedCustodyNode: $ObjectMetadata.Link<SporeCustodyPolicy, false>;
+      heldSporeBlobs: $ObjectMetadata.Link<SporeBlob, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +185,27 @@ export interface CustodyNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapacityBytes'
+       */
+      capacityBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CurrentLoadBytes'
+       */
+      currentLoadBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,21 +233,9 @@ export interface CustodyNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IpnsKey'
-       */
-      ipnsKey: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsOnline'
        */
       isOnline: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastHeartbeat'
-       */
-      lastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +245,21 @@ export interface CustodyNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'QuorumWeight'
+       *   display name: 'OntologyVerificationState'
        */
-      quorumWeight: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

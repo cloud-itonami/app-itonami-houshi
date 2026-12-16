@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-houshi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,23 @@ export const objSporeBlob = defineObject({
   apiName: "SporeBlob",
   displayName: "Spore Blob",
   pluralDisplayName: "Spore Blobs",
-  description: "A dormant spore artifact stored in the custody layer, representing a serialized agent state ready for germination.",
+  description: "A dormant spore blob representing a serialized agent state awaiting germination.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    blobCid: str(),
-    sporeKind: str(),
+    blobDigest: str(),
+    dormancyDepth: int(),
     payloadSizeBytes: int(),
-    dormantSince: ts(),
     isDormant: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,69 +154,24 @@ export const objCustodyNode = defineObject({
   apiName: "CustodyNode",
   displayName: "Custody Node",
   pluralDisplayName: "Custody Nodes",
-  description: "A network node that participates in quorum-based custody of spore blobs.",
+  description: "A distributed node that holds custody of one or more spore blobs.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     nodeLabel: str(),
-    ipnsKey: str(),
-    quorumWeight: int(),
+    capacityBytes: int(),
+    currentLoadBytes: int(),
+    registeredAt: ts(),
     isOnline: bool(),
-    lastHeartbeat: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGerminationRecord = defineObject({
-  apiName: "GerminationRecord",
-  displayName: "Germination Record",
-  pluralDisplayName: "Germination Records",
-  description: "An audit record capturing the revival (germination) of a spore blob back into an active agent.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sourceSporeId: str(),
-    germinationTimestamp: ts(),
-    quorumApprovals: int(),
-    revivedAgentId: str(),
-    isComplete: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSporulationEvent = defineObject({
-  apiName: "SporulationEvent",
-  displayName: "Sporulation Event",
-  pluralDisplayName: "Sporulation Events",
-  description: "An event log entry recording when a spore blob was created (sporulated) from an active agent.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    originAgentId: str(),
-    resultingSporeId: str(),
-    eventTimestamp: ts(),
-    triggerSource: str(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,22 +181,78 @@ export const objQuorumBallot = defineObject({
   apiName: "QuorumBallot",
   displayName: "Quorum Ballot",
   pluralDisplayName: "Quorum Ballots",
-  description: "A voting record used by custody nodes to reach consensus on custody or germination decisions.",
+  description: "A governance ballot used to reach quorum decisions on custody or germination actions.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    ballotSubjectId: str(),
-    ballotType: str(),
+    ballotDigest: str(),
     votesFor: int(),
     votesAgainst: int(),
-    ballotDeadline: ts(),
-    isPassed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    quorumThreshold: int(),
+    castAt: ts(),
+    isResolved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objGerminationRecord = defineObject({
+  apiName: "GerminationRecord",
+  displayName: "Germination Record",
+  pluralDisplayName: "Germination Records",
+  description: "A record tracking the germination (revival) lifecycle of a spore blob.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sporeBlobId: str(),
+    germinationScore: dbl(),
+    startedAt: ts(),
+    completedAt: ts(),
+    isViable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSporulationEvent = defineObject({
+  apiName: "SporulationEvent",
+  displayName: "Sporulation Event",
+  pluralDisplayName: "Sporulation Events",
+  description: "An event capturing the creation or emission of a new spore blob.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    eventDigest: str(),
+    sourceAgentId: str(),
+    emittedAt: ts(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,171 +262,200 @@ export const objSporeCustodyPolicy = defineObject({
   apiName: "SporeCustodyPolicy",
   displayName: "Spore Custody Policy",
   pluralDisplayName: "Spore Custody Policys",
-  description: "A policy document governing how spore blobs are stored, replicated, and germinated across the custody network.",
+  description: "A governance policy defining custody rules and egress permissions for spore blobs.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    policyName: str(),
+    policyDigest: str(),
     minQuorumSize: int(),
-    replicationFactor: int(),
-    maxDormancyDays: int(),
+    activatedAt: ts(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCustodyNodeHoldsSpore = defineLink({
-  apiName: "custodyNodeHoldsSpore",
+export const linkCustodyNodeHoldsSporeBlob = defineLink({
+  apiName: "custodyNodeHoldsSporeBlob",
   one: {
     object: objCustodyNode,
     metadata: {
-      apiName: "heldSpores",
-      displayName: "heldSpores",
-      pluralDisplayName: "heldSpores",
+      apiName: "heldSporeBlobs",
+      displayName: "heldSporeBlobs",
+      pluralDisplayName: "heldSporeBlobs",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSporeBlob,
     metadata: {
-      apiName: "holdingNodes",
-      displayName: "holdingNodes",
-      pluralDisplayName: "holdingNodes",
+      apiName: "holdingCustodyNode",
+      displayName: "holdingCustodyNode",
+      pluralDisplayName: "holdingCustodyNode",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkGerminationSourceSpore = defineLink({
-  apiName: "germinationSourceSpore",
-  one: {
-    object: objGerminationRecord,
-    metadata: {
-      apiName: "germinationRecords",
-      displayName: "germinationRecords",
-      pluralDisplayName: "germinationRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSporeBlob,
-    metadata: {
-      apiName: "sourceSpore",
-      displayName: "sourceSpore",
-      pluralDisplayName: "sourceSpore",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSporulationResultSpore = defineLink({
-  apiName: "sporulationResultSpore",
-  one: {
-    object: objSporulationEvent,
-    metadata: {
-      apiName: "sporulationEvents",
-      displayName: "sporulationEvents",
-      pluralDisplayName: "sporulationEvents",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSporeBlob,
-    metadata: {
-      apiName: "resultSpore",
-      displayName: "resultSpore",
-      pluralDisplayName: "resultSpore",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkBallotSubjectObject = defineLink({
-  apiName: "ballotSubjectObject",
+export const linkQuorumBallotGovernsGermination = defineLink({
+  apiName: "quorumBallotGovernsGermination",
   one: {
     object: objQuorumBallot,
     metadata: {
-      apiName: "ballots",
-      displayName: "ballots",
-      pluralDisplayName: "ballots",
+      apiName: "governedGerminationRecords",
+      displayName: "governedGerminationRecords",
+      pluralDisplayName: "governedGerminationRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGerminationRecord,
+    metadata: {
+      apiName: "governingQuorumBallot",
+      displayName: "governingQuorumBallot",
+      pluralDisplayName: "governingQuorumBallot",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSporulationEventEmittedSporeBlob = defineLink({
+  apiName: "sporulationEventEmittedSporeBlob",
+  one: {
+    object: objSporulationEvent,
+    metadata: {
+      apiName: "emittedSporeBlobs",
+      displayName: "emittedSporeBlobs",
+      pluralDisplayName: "emittedSporeBlobs",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSporeBlob,
     metadata: {
-      apiName: "ballotSubject",
-      displayName: "ballotSubject",
-      pluralDisplayName: "ballotSubject",
+      apiName: "emittingSporulationEvent",
+      displayName: "emittingSporulationEvent",
+      pluralDisplayName: "emittingSporulationEvent",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPolicyGovernsNode = defineLink({
-  apiName: "policyGovernsNode",
+export const linkSporeCustodyPolicyAppliesToCustodyNode = defineLink({
+  apiName: "sporeCustodyPolicyAppliesToCustodyNode",
   one: {
     object: objSporeCustodyPolicy,
     metadata: {
-      apiName: "governedNodes",
-      displayName: "governedNodes",
-      pluralDisplayName: "governedNodes",
+      apiName: "applicableCustodyNodes",
+      displayName: "applicableCustodyNodes",
+      pluralDisplayName: "applicableCustodyNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCustodyNode,
     metadata: {
-      apiName: "governingPolicy",
-      displayName: "governingPolicy",
-      pluralDisplayName: "governingPolicy",
+      apiName: "governedCustodyNode",
+      displayName: "governedCustodyNode",
+      pluralDisplayName: "governedCustodyNode",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionSporulateAgent = defineCreateObjectAction({
-  objectType: objSporulationEvent,
-  apiName: "sporulate-agent",
-  displayName: "Sporulate Agent",
-  description: "Creates a SporulationEvent and transitions an active agent into a dormant SporeBlob.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    originAgentId: reqStr(),
-    resultingSporeId: reqStr(),
-    eventTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkGerminationRecordReferencesSporeBlob = defineLink({
+  apiName: "germinationRecordReferencesSporeBlob",
+  one: {
+    object: objGerminationRecord,
+    metadata: {
+      apiName: "germinatedSporeBlobs",
+      displayName: "germinatedSporeBlobs",
+      pluralDisplayName: "germinatedSporeBlobs",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objSporeBlob,
+    metadata: {
+      apiName: "germinationRecord",
+      displayName: "germinationRecord",
+      pluralDisplayName: "germinationRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
-export const actionGerminateSpore = defineCreateObjectAction({
-  objectType: objGerminationRecord,
-  apiName: "germinate-spore",
-  displayName: "Germinate Spore",
-  description: "Initiates germination of a dormant SporeBlob, creating a GerminationRecord and requiring quorum approval.",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "houshiSporeCustodyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "houshiSporeCustodyGovernedRecords",
+      displayName: "houshiSporeCustodyGovernedRecords",
+      pluralDisplayName: "houshiSporeCustodyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSporeBlob,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "houshiSporeCustodyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "houshiSporeCustodyDomainItems",
+      displayName: "houshiSporeCustodyDomainItems",
+      pluralDisplayName: "houshiSporeCustodyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSporeBlob,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterCustodyNode = defineCreateObjectAction({
+  objectType: objCustodyNode,
+  apiName: "register-custody-node",
+  displayName: "Register Custody Node",
+  description: "Registers a new custody node into the spore custody network with capacity and online status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sourceSporeId: reqStr(),
-    germinationTimestamp: reqTs(),
-    quorumApprovals: reqInt(),
+    nodeLabel: reqStr(),
+    capacityBytes: reqInt(),
+    currentLoadBytes: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -382,13 +468,51 @@ export const actionCastQuorumVote = defineCreateObjectAction({
   objectType: objQuorumBallot,
   apiName: "cast-quorum-vote",
   displayName: "Cast Quorum Vote",
-  description: "Records a custody node's vote on an open QuorumBallot.",
+  description: "Casts a vote on an open quorum ballot, incrementing votesFor or votesAgainst.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    ballotSubjectId: reqStr(),
-    ballotType: reqStr(),
+    ballotDigest: reqStr(),
     votesFor: reqInt(),
+    votesAgainst: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionGerminateSpore = defineCreateObjectAction({
+  objectType: objGerminationRecord,
+  apiName: "germinate-spore",
+  displayName: "Germinate Spore",
+  description: "Initiates the germination of a dormant spore blob, creating a new germination record.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    sporeBlobId: reqStr(),
+    germinationScore: reqDbl(),
+    startedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSporulateAgent = defineCreateObjectAction({
+  objectType: objSporulationEvent,
+  apiName: "sporulate-agent",
+  displayName: "Sporulate Agent",
+  description: "Records a sporulation event when an agent emits a new spore blob.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    eventDigest: reqStr(),
+    sourceAgentId: reqStr(),
+    emittedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -401,32 +525,13 @@ export const actionActivateCustodyPolicy = defineCreateObjectAction({
   objectType: objSporeCustodyPolicy,
   apiName: "activate-custody-policy",
   displayName: "Activate Custody Policy",
-  description: "Sets a SporeCustodyPolicy to active, enforcing its quorum and replication rules.",
+  description: "Activates a custody policy, setting isActive to true and recording the activation timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    policyName: reqStr(),
+    policyDigest: reqStr(),
     minQuorumSize: reqInt(),
-    replicationFactor: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterCustodyNode = defineCreateObjectAction({
-  objectType: objCustodyNode,
-  apiName: "register-custody-node",
-  displayName: "Register Custody Node",
-  description: "Adds a new CustodyNode to the custody network with assigned quorum weight.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    nodeLabel: reqStr(),
-    ipnsKey: reqStr(),
-    quorumWeight: reqInt(),
+    activatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

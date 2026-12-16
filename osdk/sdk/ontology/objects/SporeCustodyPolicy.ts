@@ -17,24 +17,38 @@ import type {
 
 export namespace SporeCustodyPolicy {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'maxDormancyDays'
     | 'minQuorumSize'
-    | 'policyName'
-    | 'replicationFactor'
+    | 'ontologyVerificationState'
+    | 'policyDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedNodes: CustodyNode.ObjectSet;
+    readonly applicableCustodyNodes: CustodyNode.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +88,27 @@ export namespace SporeCustodyPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'MaxDormancyDays'
-     */
-    readonly maxDormancyDays: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'MinQuorumSize'
      */
     readonly minQuorumSize: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReplicationFactor'
+     *   display name: 'PolicyDigest'
      */
-    readonly replicationFactor: $PropType['integer'] | undefined;
+    readonly policyDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface SporeCustodyPolicy extends $ObjectTypeDefinition {
     strictProps: SporeCustodyPolicy.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SporeCustodyPolicy';
-    description: 'A policy document governing how spore blobs are stored, replicated, and germinated across the custody network.';
+    description: 'A governance policy defining custody rules and egress permissions for spore blobs.';
     displayName: 'Spore Custody Policy';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,30 @@ export interface SporeCustodyPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedNodes: $ObjectMetadata.Link<CustodyNode, true>;
+      applicableCustodyNodes: $ObjectMetadata.Link<CustodyNode, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +223,27 @@ export interface SporeCustodyPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaxDormancyDays'
-       */
-      maxDormancyDays: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'MinQuorumSize'
        */
       minQuorumSize: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyName'
+       *   display name: 'OntologyVerificationState'
        */
-      policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReplicationFactor'
+       *   display name: 'PolicyDigest'
        */
-      replicationFactor: $PropertyDef<'integer', 'nullable', 'single'>;
+      policyDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

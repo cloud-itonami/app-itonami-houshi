@@ -13,6 +13,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CustodyNode,
   GerminationRecord,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   QuorumBallot,
   SporeBlob,
   SporeCustodyPolicy,

@@ -2,9 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CustodyNode } from './CustodyNode.js';
-import type { GerminationRecord } from './GerminationRecord.js';
 import type { SporulationEvent } from './SporulationEvent.js';
-import type { QuorumBallot } from './QuorumBallot.js';
+import type { GerminationRecord } from './GerminationRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,33 +21,42 @@ import type {
 
 export namespace SporeBlob {
   export type PropertyKeys =
-    | 'blobCid'
+    | 'blobDigest'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dormantSince'
+    | 'dormancyDepth'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isDormant'
+    | 'ontologyVerificationState'
     | 'payloadSizeBytes'
-    | 'sporeKind'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ballotSubject: $SingleLinkAccessor<QuorumBallot>;
-    readonly holdingNodes: $SingleLinkAccessor<CustodyNode>;
-    readonly resultSpore: $SingleLinkAccessor<SporulationEvent>;
-    readonly sourceSpore: $SingleLinkAccessor<GerminationRecord>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly emittingSporulationEvent: $SingleLinkAccessor<SporulationEvent>;
+    readonly germinationRecord: $SingleLinkAccessor<GerminationRecord>;
+    readonly holdingCustodyNode: $SingleLinkAccessor<CustodyNode>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlobCid'
+     *   display name: 'BlobDigest'
      */
-    readonly blobCid: $PropType['string'] | undefined;
+    readonly blobDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +66,9 @@ export namespace SporeBlob {
     /**
      *   property status: active
      *
-     *   display name: 'DormantSince'
+     *   display name: 'DormancyDepth'
      */
-    readonly dormantSince: $PropType['timestamp'] | undefined;
+    readonly dormancyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -92,15 +102,21 @@ export namespace SporeBlob {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PayloadSizeBytes'
      */
     readonly payloadSizeBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SporeKind'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sporeKind: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +159,7 @@ export interface SporeBlob extends $ObjectTypeDefinition {
     strictProps: SporeBlob.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SporeBlob';
-    description: 'A dormant spore artifact stored in the custody layer, representing a serialized agent state ready for germination.';
+    description: 'A dormant spore blob representing a serialized agent state awaiting germination.';
     displayName: 'Spore Blob';
     icon: {
       type: 'blueprint';
@@ -152,16 +168,17 @@ export interface SporeBlob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ballotSubject: $ObjectMetadata.Link<QuorumBallot, false>;
-      holdingNodes: $ObjectMetadata.Link<CustodyNode, false>;
-      resultSpore: $ObjectMetadata.Link<SporulationEvent, false>;
-      sourceSpore: $ObjectMetadata.Link<GerminationRecord, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      emittingSporulationEvent: $ObjectMetadata.Link<SporulationEvent, false>;
+      germinationRecord: $ObjectMetadata.Link<GerminationRecord, false>;
+      holdingCustodyNode: $ObjectMetadata.Link<CustodyNode, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,9 +187,15 @@ export interface SporeBlob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BlobCid'
+       *   display name: 'BlobDigest'
        */
-      blobCid: $PropertyDef<'string', 'nullable', 'single'>;
+      blobDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,9 +205,9 @@ export interface SporeBlob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DormantSince'
+       *   display name: 'DormancyDepth'
        */
-      dormantSince: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      dormancyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,15 +241,21 @@ export interface SporeBlob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PayloadSizeBytes'
        */
       payloadSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SporeKind'
+       *   display name: 'RepositoryAnchorId'
        */
-      sporeKind: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

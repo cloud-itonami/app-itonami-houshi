@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { QuorumBallot } from './QuorumBallot.js';
 import type { SporeBlob } from './SporeBlob.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,24 +18,40 @@ import type {
 
 export namespace GerminationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'germinationTimestamp'
+    | 'germinationScore'
     | 'governanceStatus'
-    | 'isComplete'
-    | 'quorumApprovals'
-    | 'revivedAgentId'
-    | 'sourceSporeId'
+    | 'isViable'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sporeBlobId'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly germinationRecords: SporeBlob.ObjectSet;
+    readonly germinatedSporeBlobs: SporeBlob.ObjectSet;
+    readonly governingQuorumBallot: $SingleLinkAccessor<QuorumBallot>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +79,9 @@ export namespace GerminationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GerminationTimestamp'
+     *   display name: 'GerminationScore'
      */
-    readonly germinationTimestamp: $PropType['timestamp'] | undefined;
+    readonly germinationScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +91,33 @@ export namespace GerminationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsComplete'
+     *   display name: 'IsViable'
      */
-    readonly isComplete: $PropType['boolean'] | undefined;
+    readonly isViable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuorumApprovals'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly quorumApprovals: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevivedAgentId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly revivedAgentId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceSporeId'
+     *   display name: 'SporeBlobId'
      */
-    readonly sourceSporeId: $PropType['string'] | undefined;
+    readonly sporeBlobId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface GerminationRecord extends $ObjectTypeDefinition {
     strictProps: GerminationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GerminationRecord';
-    description: 'An audit record capturing the revival (germination) of a spore blob back into an active agent.';
+    description: 'A record tracking the germination (revival) lifecycle of a spore blob.';
     displayName: 'Germination Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +169,31 @@ export interface GerminationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      germinationRecords: $ObjectMetadata.Link<SporeBlob, true>;
+      germinatedSporeBlobs: $ObjectMetadata.Link<SporeBlob, true>;
+      governingQuorumBallot: $ObjectMetadata.Link<QuorumBallot, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +221,9 @@ export interface GerminationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GerminationTimestamp'
+       *   display name: 'GerminationScore'
        */
-      germinationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      germinationScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +233,33 @@ export interface GerminationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsComplete'
+       *   display name: 'IsViable'
        */
-      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isViable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuorumApprovals'
+       *   display name: 'OntologyVerificationState'
        */
-      quorumApprovals: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevivedAgentId'
+       *   display name: 'RepositoryAnchorId'
        */
-      revivedAgentId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceSporeId'
+       *   display name: 'SporeBlobId'
        */
-      sourceSporeId: $PropertyDef<'string', 'nullable', 'single'>;
+      sporeBlobId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

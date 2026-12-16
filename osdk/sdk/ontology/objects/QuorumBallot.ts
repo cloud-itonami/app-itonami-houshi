@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SporeBlob } from './SporeBlob.js';
+import type { GerminationRecord } from './GerminationRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,43 +17,46 @@ import type {
 
 export namespace QuorumBallot {
   export type PropertyKeys =
-    | 'ballotDeadline'
-    | 'ballotSubjectId'
-    | 'ballotType'
+    | 'ballotDigest'
+    | 'canonicalTargetId'
+    | 'castAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPassed'
+    | 'isResolved'
+    | 'ontologyVerificationState'
+    | 'quorumThreshold'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'votesAgainst'
     | 'votesFor';
 
   export interface Links {
-    readonly ballots: SporeBlob.ObjectSet;
+    readonly governedGerminationRecords: GerminationRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BallotDeadline'
+     *   display name: 'BallotDigest'
      */
-    readonly ballotDeadline: $PropType['timestamp'] | undefined;
+    readonly ballotDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BallotSubjectId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly ballotSubjectId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BallotType'
+     *   display name: 'CastAt'
      */
-    readonly ballotType: $PropType['string'] | undefined;
+    readonly castAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +90,27 @@ export namespace QuorumBallot {
     /**
      *   property status: active
      *
-     *   display name: 'IsPassed'
+     *   display name: 'IsResolved'
      */
-    readonly isPassed: $PropType['boolean'] | undefined;
+    readonly isResolved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'QuorumThreshold'
+     */
+    readonly quorumThreshold: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface QuorumBallot extends $ObjectTypeDefinition {
     strictProps: QuorumBallot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'QuorumBallot';
-    description: 'A voting record used by custody nodes to reach consensus on custody or germination decisions.';
+    description: 'A governance ballot used to reach quorum decisions on custody or germination actions.';
     displayName: 'Quorum Ballot';
     icon: {
       type: 'blueprint';
@@ -153,13 +174,13 @@ export interface QuorumBallot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ballots: $ObjectMetadata.Link<SporeBlob, true>;
+      governedGerminationRecords: $ObjectMetadata.Link<GerminationRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,21 +189,21 @@ export interface QuorumBallot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BallotDeadline'
+       *   display name: 'BallotDigest'
        */
-      ballotDeadline: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ballotDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BallotSubjectId'
+       *   display name: 'CanonicalTargetId'
        */
-      ballotSubjectId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BallotType'
+       *   display name: 'CastAt'
        */
-      ballotType: $PropertyDef<'string', 'nullable', 'single'>;
+      castAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +237,27 @@ export interface QuorumBallot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPassed'
+       *   display name: 'IsResolved'
        */
-      isPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'QuorumThreshold'
+       */
+      quorumThreshold: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
